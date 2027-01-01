@@ -9,7 +9,7 @@
 
 不想手动一个个挑？下载 **新机开荒助手** 独立客户端，勾选要的软件，一键下载到你自己选的目录，下载完成自动做 SHA-256 校验（断点续传，内置镜像加速）。
 
-- **程序下载**：[新机开荒助手 1.1.0（xinji-assistant.exe）](https://github.com/ycnaFancy/new-pc-essentials/releases/download/essentials-app/xinji-assistant.exe)（约 3.3 MB，免安装单文件，双击即用）
+- **程序下载**：[新机开荒助手 1.2.0（xinji-assistant.exe）](https://github.com/ycnaFancy/new-pc-essentials/releases/download/essentials-app/xinji-assistant.exe)（约 3.3 MB，免安装单文件，双击即用）
 - **发布页**：[essentials-app Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/essentials-app)
 - 程序只负责把安装包下载到指定目录，**不会替你运行安装器**；安装环节可在客户端里的「装机提示词」页获取一份交给 AI 助手的完整安装指令（该提示词点亮本仓库 Star 后在客户端内解锁）。
 - 客户端会在仓库发布新版本时提示更新（读取同一个 Release 里的 `latest.json`）。
@@ -27,7 +27,7 @@
 - **日常只保留最新版**：除 WPS 外，其余软件会不定期核对官方或上游开源项目的最新版本；出新版时直接上传新包并删除旧的 Release 和旧 tag。所以你看到的 Release 列表就是当前收录的最新版，不会堆积几十个历史版本。
 - **WPS 纯净办公版不更新**：政企纯净版图的就是干净无广告，当前收录的 `12.8.2.20324` 会一直固定保留，不会手贱去覆盖成带广告的个人版。
 
-## 软件总览（18 款）
+## 软件总览（19 款）
 
 | 序号 | 软件 | 当前收录版本 | 适用场景 | 下载入口 |
 | --- | --- | --- | --- | --- |
@@ -49,6 +49,7 @@
 | 16 | 小狼毫输入法（Rime） | 0.18.0 | 开源中文输入法（Rime 小狼毫） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/rime-weasel-0.18.0) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/rime-weasel-0.18.0/weasel-0.18.0.0-installer.exe) |
 | 17 | Motrix 下载器 | 2.7.3 | 开源下载工具（HTTP / BT / 磁力） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/motrix-2.7.3) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/motrix-2.7.3/Motrix-Setup-2.7.3.exe) |
 | 18 | 图吧工具箱 | 2026.08 | 硬件检测与装机工具合集（便携版） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/tbtool-2026.08) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/tbtool-2026.08/TBTool-2026.08-portable.zip) |
+| 19 | EV 录屏 | 5.6.0 | Windows 屏幕录制（免费无广告，支持摄像头画中画与直播推流） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/ev-capture-5.6.0) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/ev-capture-5.6.0/EVCapture_v5.6.0.exe) |
 
 ## 各软件详细介绍与说明
 
@@ -283,6 +284,18 @@ Rime 中州韵输入法引擎的 Windows 发行版「小狼毫」，开源、无
 - SHA-256：`F8EDEEADC7D922E603837C7F6932EB302F67FAED1B0CD1C99C09C7DFDD32919C`
 - 下载页面：[tbtool-2026.08](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/tbtool-2026.08)
 - 附件直链：[点击直接下载](https://github.com/ycnaFancy/new-pc-essentials/releases/download/tbtool-2026.08/TBTool-2026.08-portable.zip)
+---
+
+### 19. EV 录屏
+
+EV 录屏是免费、无广告的 Windows 屏幕录制工具，支持全屏 / 窗口 / 选区录制、摄像头画中画、系统与麦克风声音同时录入，以及定时录制与直播推流。
+
+- 当前版本：**5.6.0**
+- 文件大小：**38.31 MB**
+- 包内文件：`EVCapture_v5.6.0.exe`
+- SHA-256：`BC17F11ED0F1596B5EF8359C5998A32249E9AF2442BA9DF681B8FDFE9213FD0E`
+- 下载页面：[ev-capture-5.6.0](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/ev-capture-5.6.0)
+- 附件直链：[点击直接下载](https://github.com/ycnaFancy/new-pc-essentials/releases/download/ev-capture-5.6.0/EVCapture_v5.6.0.exe)
 ---
 
 ## 下载与安装建议
