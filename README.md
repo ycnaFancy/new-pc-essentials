@@ -9,7 +9,7 @@
 
 不想手动一个个挑？下载 **新机开荒助手** 独立客户端，勾选要的软件，一键下载到你自己选的目录，下载完成自动做 SHA-256 校验（断点续传，内置镜像加速）。
 
-- **程序下载**：[新机开荒助手 1.0.0（xinji-assistant.exe）](https://github.com/ycnaFancy/new-pc-essentials/releases/download/essentials-app/xinji-assistant.exe)（约 3.3 MB，免安装单文件，双击即用）
+- **程序下载**：[新机开荒助手 1.1.0（xinji-assistant.exe）](https://github.com/ycnaFancy/new-pc-essentials/releases/download/essentials-app/xinji-assistant.exe)（约 3.3 MB，免安装单文件，双击即用）
 - **发布页**：[essentials-app Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/essentials-app)
 - 程序只负责把安装包下载到指定目录，**不会替你运行安装器**；安装环节可在客户端里的「装机提示词」页获取一份交给 AI 助手的完整安装指令（该提示词点亮本仓库 Star 后在客户端内解锁）。
 - 客户端会在仓库发布新版本时提示更新（读取同一个 Release 里的 `latest.json`）。
@@ -27,7 +27,7 @@
 - **日常只保留最新版**：除 WPS 外，其余软件会不定期核对官方或上游开源项目的最新版本；出新版时直接上传新包并删除旧的 Release 和旧 tag。所以你看到的 Release 列表就是当前收录的最新版，不会堆积几十个历史版本。
 - **WPS 纯净办公版不更新**：政企纯净版图的就是干净无广告，当前收录的 `12.8.2.20324` 会一直固定保留，不会手贱去覆盖成带广告的个人版。
 
-## 软件总览（14 款）
+## 软件总览（18 款）
 
 | 序号 | 软件 | 当前收录版本 | 适用场景 | 下载入口 |
 | --- | --- | --- | --- | --- |
@@ -45,6 +45,10 @@
 | 12 | Arke | 0.15.2 | 极速文件资源管理器（替代系统自带资源管理器，开源） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/arke-0.15.2) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/arke-0.15.2/arke-0.15.2-setup.exe) |
 | 13 | frame-rust 动态壁纸引擎 | 3.9.0 | 轻量动态壁纸引擎（支持 Wallpaper Engine 壁纸） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/frame-rust-3.9.0) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/frame-rust-3.9.0/frame-rust-v3.9.0-win64-setup.msi) |
 | 14 | Steam 游戏平台 | 官方最新客户端（SteamSetup 安装器） | 游戏平台客户端（Valve 官方安装器） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/steam) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/steam/SteamSetup.exe) |
+| 15 | Git for Windows | 2.56.1.2 | 版本控制命令行（Git 官方 Windows 版） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/git-for-windows-2.56.1.2) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/git-for-windows-2.56.1.2/Git-2.56.1.2-64-bit.exe) |
+| 16 | 小狼毫输入法（Rime） | 0.18.0 | 开源中文输入法（Rime 小狼毫） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/rime-weasel-0.18.0) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/rime-weasel-0.18.0/weasel-0.18.0.0-installer.exe) |
+| 17 | Motrix 下载器 | 2.7.3 | 开源下载工具（HTTP / BT / 磁力） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/motrix-2.7.3) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/motrix-2.7.3/Motrix-Setup-2.7.3.exe) |
+| 18 | 图吧工具箱 | 2026.08 | 硬件检测与装机工具合集（便携版） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/tbtool-2026.08) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/tbtool-2026.08/TBTool-2026.08-portable.zip) |
 
 ## 各软件详细介绍与说明
 
@@ -228,6 +232,57 @@ Valve 官方游戏平台客户端安装器，签名已核验（Valve Corp.），
 - 下载页面：[steam](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/steam)
 - 附件直链：[点击直接下载](https://github.com/ycnaFancy/new-pc-essentials/releases/download/steam/SteamSetup.exe)
 
+---
+
+### 15. Git for Windows
+
+Windows 官方的 Git 客户端（Git for Windows），自带 Bash、curl 与 SSH，装完即可执行 git clone、提交与推送。
+
+- 当前版本：**2.56.1.2**
+- 文件大小：**71.76 MB**
+- 包内文件：`Git-2.56.1.2-64-bit.exe`
+- SHA-256：`4666C08263A3D9E2B2631CC27A4B4B4FAC67CE9815470B8FE10219DC09BD8B1F`
+- 下载页面：[git-for-windows-2.56.1.2](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/git-for-windows-2.56.1.2)
+- 附件直链：[点击直接下载](https://github.com/ycnaFancy/new-pc-essentials/releases/download/git-for-windows-2.56.1.2/Git-2.56.1.2-64-bit.exe)
+
+---
+
+### 16. 小狼毫输入法（Rime）
+
+Rime 中州韵输入法引擎的 Windows 发行版「小狼毫」，开源、无广告、可自定义词库与皮肤，支持中州韵双拼与明月拼音。
+
+- 当前版本：**0.18.0**
+- 文件大小：**12.61 MB**
+- 包内文件：`weasel-0.18.0.0-installer.exe`
+- SHA-256：`F2EEBDC008DF4516A3392FB581885974A1AF4A66AEF8609BBDC9F7910B9943A8`
+- 下载页面：[rime-weasel-0.18.0](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/rime-weasel-0.18.0)
+- 附件直链：[点击直接下载](https://github.com/ycnaFancy/new-pc-essentials/releases/download/rime-weasel-0.18.0/weasel-0.18.0.0-installer.exe)
+
+---
+
+### 17. Motrix 下载器
+
+开源全能下载管理器，支持 HTTP、FTP、BT/磁力与百度网盘，界面简洁，自带多线程加速与断点续传。
+
+- 当前版本：**2.7.3**
+- 文件大小：**127.41 MB**
+- 包内文件：`Motrix-Setup-2.7.3.exe`
+- SHA-256：`79C4DD31F637FFC2C94AB6B7E5F4E1B4A5FC714E4952CA44819E531EEB2D4890`
+- 下载页面：[motrix-2.7.3](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/motrix-2.7.3)
+- 附件直链：[点击直接下载](https://github.com/ycnaFancy/new-pc-essentials/releases/download/motrix-2.7.3/Motrix-Setup-2.7.3.exe)
+
+---
+
+### 18. 图吧工具箱
+
+装机与硬件检测必备的工具箱（2026.08 便携版），集成 CPU-Z、GPU-Z、DiskGenius、AIDA64、HWiNFO 等常用检测工具，解压即用。
+
+- 当前版本：**2026.08**
+- 文件大小：**246.24 MB**
+- 包内文件：`TBTool-2026.08-portable.zip`
+- SHA-256：`F8EDEEADC7D922E603837C7F6932EB302F67FAED1B0CD1C99C09C7DFDD32919C`
+- 下载页面：[tbtool-2026.08](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/tbtool-2026.08)
+- 附件直链：[点击直接下载](https://github.com/ycnaFancy/new-pc-essentials/releases/download/tbtool-2026.08/TBTool-2026.08-portable.zip)
 ---
 
 ## 下载与安装建议
