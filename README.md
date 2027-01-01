@@ -57,7 +57,7 @@ https://github.com/ycnaFancy/new-pc-essentials
 - **日常只保留最新版**：除 WPS 外，其余软件会不定期核对官方或上游开源项目的最新版本；出新版时直接上传新包并删除旧的 Release 和旧 tag。所以你看到的 Release 列表就是当前收录的最新版，不会堆积几十个历史版本。
 - **WPS 纯净办公版不更新**：政企纯净版图的就是干净无广告，当前收录的 `12.8.2.20324` 会一直固定保留，不会手贱去覆盖成带广告的个人版。
 
-## 软件总览（11 款）
+## 软件总览（14 款）
 
 | 序号 | 软件 | 当前收录版本 | 适用场景 | 下载入口 |
 | --- | --- | --- | --- | --- |
@@ -72,6 +72,9 @@ https://github.com/ycnaFancy/new-pc-essentials
 | 9 | Tools3000 | 1.7.25 | 桌面效率工具合集（便携免安装） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/tools3000-1.7.25) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/tools3000-1.7.25/Tools3000-v1.7.25-win-x64-portable.zip) |
 | 10 | 右键菜单管理器 | 2.1.0 | Windows 右键菜单清理与管理（轻量便携） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/ctx-menu-manager-2.1.0) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/ctx-menu-manager-2.1.0/ctx-menu-manager_2.1.0_x64-portable.zip) |
 | 11 | Revo Uninstaller Free | 2.7.5 | 软件卸载与残留清理（官方免费版） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/revo-uninstaller-2.7.5) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/revo-uninstaller-2.7.5/revosetup.exe) |
+| 12 | Arke | 0.15.2 | 极速文件资源管理器（替代系统自带资源管理器，开源） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/arke-0.15.2) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/arke-0.15.2/arke-0.15.2-setup.exe) |
+| 13 | frame-rust 动态壁纸引擎 | 3.9.0 | 轻量动态壁纸引擎（支持 Wallpaper Engine 壁纸） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/frame-rust-3.9.0) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/frame-rust-3.9.0/frame-rust-v3.9.0-win64-setup.msi) |
+| 14 | Steam 游戏平台 | 官方最新客户端（SteamSetup 安装器） | 游戏平台客户端（Valve 官方安装器） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/steam) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/steam/SteamSetup.exe) |
 
 ## 各软件详细介绍与说明
 
@@ -215,6 +218,45 @@ Google Chrome 官方 64 位离线完整安装包（dl.google.com 官方源），
 - SHA-256：以 Release 页面说明为准（可在 Release 详情中查看）
 - 下载页面：[revo-uninstaller-2.7.5](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/revo-uninstaller-2.7.5)
 - 附件直链：[点击直接下载](https://github.com/ycnaFancy/new-pc-essentials/releases/download/revo-uninstaller-2.7.5/revosetup.exe)
+
+---
+
+### 12. Arke
+
+用 Rust + GPUI 打造的高性能 Windows 文件资源管理器，主打极速秒开目录、多标签页、文件预览与压缩包浏览，界面现代美观。
+
+- 当前版本：**0.15.2**
+- 文件大小：**NaN MB**
+- 包内文件：`arke-0.15.2-setup.exe`
+- SHA-256：`AF1708F226DAEBD5BDEB49D2461A3248C8469C949C87033EE49FF633C151C7D0`
+- 下载页面：[arke-0.15.2](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/arke-0.15.2)
+- 附件直链：[点击直接下载](https://github.com/ycnaFancy/new-pc-essentials/releases/download/arke-0.15.2/arke-0.15.2-setup.exe)
+
+---
+
+### 13. frame-rust 动态壁纸引擎
+
+基于 Rust 编写的轻量级 Windows 10/11 动态壁纸引擎，支持 Wallpaper Engine 场景壁纸、Live2D、视频、网页等多种壁纸类型，低内存与低显卡占用。
+
+- 当前版本：**3.9.0**
+- 文件大小：**NaN MB**
+- 包内文件：`frame-rust-v3.9.0-win64-setup.msi`
+- SHA-256：`50B966FEFE9BB378F566FC05A568DCA608C51171EEC8E9C2D54592AEC2B031EC`
+- 下载页面：[frame-rust-3.9.0](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/frame-rust-3.9.0)
+- 附件直链：[点击直接下载](https://github.com/ycnaFancy/new-pc-essentials/releases/download/frame-rust-3.9.0/frame-rust-v3.9.0-win64-setup.msi)
+
+---
+
+### 14. Steam 游戏平台
+
+Valve 官方游戏平台客户端安装器，签名已核验（Valve Corp.），运行后自动下载安装当前最新的 Steam 客户端。
+
+- 当前版本：**官方最新客户端（SteamSetup 安装器）**
+- 文件大小：**NaN MB**
+- 包内文件：`SteamSetup.exe`
+- SHA-256：`7D3654531C32D941B8CAE81C4137FC542172BFA9635F169CB392F245A0A12BCB`
+- 下载页面：[steam](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/steam)
+- 附件直链：[点击直接下载](https://github.com/ycnaFancy/new-pc-essentials/releases/download/steam/SteamSetup.exe)
 
 ---
 
