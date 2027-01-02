@@ -48,7 +48,7 @@
 | 15 | Git for Windows | 2.56.1.2 | 版本控制命令行（Git 官方 Windows 版） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/git-for-windows-2.56.1.2) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/git-for-windows-2.56.1.2/Git-2.56.1.2-64-bit.exe) |
 | 16 | 小狼毫输入法（Rime） | 0.18.0 | 开源中文输入法（Rime 小狼毫） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/rime-weasel-0.18.0) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/rime-weasel-0.18.0/weasel-0.18.0.0-installer.exe) |
 | 17 | Motrix 下载器 | 2.7.3 | 开源下载工具（HTTP / BT / 磁力） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/motrix-2.7.3) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/motrix-2.7.3/Motrix-Setup-2.7.3.exe) |
-| 18 | 图吧工具箱 | 2026.08 | 硬件检测与装机工具合集（便携版） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/tbtool-2026.08) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/tbtool-2026.08/TBTool-2026.08-portable.zip) |
+| 18 | 图吧工具箱 | 2027.01 | 硬件检测与装机工具合集（官方安装版） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/tbtool-2027.01) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/tbtool-2027.01/TBTool-2027.01-setup.exe) |
 | 19 | EV 录屏 | 5.6.0 | Windows 屏幕录制（免费无广告，支持摄像头画中画与直播推流） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/ev-capture-5.6.0) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/ev-capture-5.6.0/EVCapture_v5.6.0.exe) |
 
 ## 各软件详细介绍与说明
@@ -276,14 +276,14 @@ Rime 中州韵输入法引擎的 Windows 发行版「小狼毫」，开源、无
 
 ### 18. 图吧工具箱
 
-装机与硬件检测必备的工具箱（2026.08 便携版），集成 CPU-Z、GPU-Z、DiskGenius、AIDA64、HWiNFO 等常用检测工具，解压即用。
+装机与硬件检测必备的工具箱（2027.01 官方安装版），集成 CPU-Z、GPU-Z、DiskGenius、AIDA64、HWiNFO 等常用检测工具。
 
-- 当前版本：**2026.08**
-- 文件大小：**246.24 MB**
-- 包内文件：`TBTool-2026.08-portable.zip`
-- SHA-256：`F8EDEEADC7D922E603837C7F6932EB302F67FAED1B0CD1C99C09C7DFDD32919C`
-- 下载页面：[tbtool-2026.08](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/tbtool-2026.08)
-- 附件直链：[点击直接下载](https://github.com/ycnaFancy/new-pc-essentials/releases/download/tbtool-2026.08/TBTool-2026.08-portable.zip)
+- 当前版本：**2027.01**
+- 文件大小：**189.62 MB**
+- 包内文件：`TBTool-2027.01-setup.exe`
+- SHA-256：`6733F8E8992E647B16102A20CFD809476A73F28784E768BA8B43DAED621B8138`
+- 下载页面：[tbtool-2027.01](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/tbtool-2027.01)
+- 附件直链：[点击直接下载](https://github.com/ycnaFancy/new-pc-essentials/releases/download/tbtool-2027.01/TBTool-2027.01-setup.exe)
 ---
 
 ### 19. EV 录屏
