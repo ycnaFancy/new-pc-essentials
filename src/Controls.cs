@@ -289,6 +289,30 @@ namespace DshLauncher
             if (!string.IsNullOrEmpty(Item.AssetName)) meta += " · " + Item.AssetName;
             Rectangle metaRect = new Rectangle(textLeft, Cfg.Px(34), Width - textLeft - rightArea - Cfg.Px(2), Cfg.Px(18));
             TextRenderer.DrawText(g, meta, Fonts.Small, metaRect, Ui.Sub, TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+            // 来源标记：原主直连 / 备用包（仓库缓存包）
+            string badge = "";
+            Color badgeFg = Ui.Sub;
+            Color badgeBg = Color.White;
+            if (Item.Fallback)
+            {
+                badge = "备用包";
+                badgeFg = Ui.Amber;
+                badgeBg = Color.FromArgb(0xFD, 0xF1, 0xE3);
+            }
+            else if (Item.Source == "upstream")
+            {
+                badge = "原主直连";
+                badgeFg = Ui.Green;
+                badgeBg = Color.FromArgb(0xEC, 0xF8, 0xF2);
+            }
+            if (badge.Length > 0)
+            {
+                Size bs = TextRenderer.MeasureText(g, badge, Fonts.Small);
+                int bw = bs.Width + Cfg.Px(10);
+                Rectangle brect = new Rectangle(metaRect.Right - bw, Cfg.Px(34), bw, Cfg.Px(18));
+                Gdi.FillRound(g, brect, Cfg.Px(4), badgeBg);
+                TextRenderer.DrawText(g, badge, Fonts.Small, brect, badgeFg, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+            }
 
             // right area: status + progress
             int rx = Width - rightArea;
