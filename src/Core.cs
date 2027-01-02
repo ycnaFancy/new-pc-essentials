@@ -317,7 +317,7 @@ namespace DshLauncher
             if (t.StartsWith("git-for-windows-")) return "2.56.1.2";
             if (t.StartsWith("rime-weasel-")) return "0.18.0";
             if (t.StartsWith("motrix-")) return "2.7.3";
-            if (t.StartsWith("tbtool-")) return "2026.08";
+            if (t.StartsWith("tbtool-")) return "2027.01";
             if (t.StartsWith("ev-capture-")) return "5.6.0";
             int p = tag.LastIndexOf('-');
             if (p >= 0 && p < tag.Length - 1)
