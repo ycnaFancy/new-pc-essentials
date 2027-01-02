@@ -35,7 +35,7 @@ namespace DshLauncher
     internal static class Cfg
     {
         public const string AppName = "新机开荒助手";
-        public const string Ver = "1.2.0";
+        public const string Ver = "1.3.0";
         public const string ServerBase = "http://114.55.151.46/essentials";
         public const string Repo = "ycnaFancy/new-pc-essentials";
         public const string UpdateTag = "essentials-app";
@@ -313,7 +313,7 @@ namespace DshLauncher
             if (t.StartsWith("ctx-menu-manager-")) return "2.1.0";
             if (t.StartsWith("revo-uninstaller-")) return "2.7.5";
             if (t.StartsWith("arke-")) return "0.15.2";
-            if (t.StartsWith("frame-rust-")) return "3.9.0";
+            if (t.StartsWith("frame-rust-")) return "3.9.1";
             if (t.StartsWith("git-for-windows-")) return "2.56.1.2";
             if (t.StartsWith("rime-weasel-")) return "0.18.0";
             if (t.StartsWith("motrix-")) return "2.7.3";
