@@ -15,6 +15,21 @@ const PROMPT_FILE = process.env.PROMPT_FILE || path.join(__dirname, 'essentials-
 const APP_RELEASE_TAG = 'essentials-app';
 const STAR_CACHE_SECONDS = parseInt(process.env.STAR_CACHE_SECONDS || '30', 10);
 const RELEASES_CACHE_SECONDS = parseInt(process.env.RELEASES_CACHE_SECONDS || '300', 10);
+const UPSTREAM_CACHE_SECONDS = parseInt(process.env.UPSTREAM_CACHE_SECONDS || '900', 10);
+const UPSTREAM_FAIL_CACHE_SECONDS = parseInt(process.env.UPSTREAM_FAIL_CACHE_SECONDS || '60', 10);
+
+// GitHub 原主仓库：key 是本仓库 Release 标签前缀，asset 用来从原主 Release 资产里挑对包
+const UPSTREAM = [
+  { key: 'arke-', repo: 'Koimsurai/Arke', asset: /^arke-(?:\d+\.)*\d+-setup\.exe$/ },
+  { key: 'frame-rust-', repo: 'aliumutidiz/frame-rust', asset: /^frame-rust-.*win64-setup\.msi$/ },
+  { key: 'tools3000-', repo: 'yuan278501381/Tools3000', asset: /win-x64-portable\.zip$/ },
+  { key: 'ctx-menu-manager-', repo: 'TongenShen/ctx-menu-manager', asset: /x64-portable\.zip$/ },
+  { key: 'clash-verge-', repo: 'clash-verge-rev/clash-verge-rev', asset: /^Clash\.Verge_\d.*_x64-setup\.exe$/ },
+  { key: 'motrix-', repo: 'agalwood/Motrix', asset: /^Motrix-Setup-\d+(?:\.\d+)*\.exe$/ },
+  { key: '7zip-', repo: 'ip7z/7zip', asset: /^7z\d+-x64\.exe$/ },
+  { key: 'git-for-windows-', repo: 'git-for-windows/git', asset: /^Git-.*-64-bit\.exe$/ },
+  { key: 'rime-weasel-', repo: 'rime/weasel', asset: /^weasel-.*-installer\.exe$/ }
+];
 
 let state = { starUnlocks: {} };
 function load() {
@@ -90,6 +105,101 @@ async function fetchReleases() {
   return relInflight;
 }
 
+// ---- 原主 GitHub 解析（带缓存）：取 releases/latest 的正式版，按正则挑资产 ----
+const upCache = new Map(); // repo -> { at, ttl, release, asset, error }
+async function fetchUpstream(entry) {
+  const c = upCache.get(entry.repo);
+  if (c && Date.now() - c.at < c.ttl * 1000) return c;
+  let out;
+  try {
+    const r = await fetch(GITHUB_API + '/repos/' + entry.repo + '/releases/latest', { headers: ghHeaders() });
+    if (!r.ok) throw new Error('github_http_' + r.status);
+    const j = await r.json();
+    if (!j || !j.tag_name) throw new Error('github_bad_response');
+    if (j.draft || j.prerelease) throw new Error('not_stable');
+    const assets = Array.isArray(j.assets) ? j.assets : [];
+    // 一律排除 arm64 / aarch64 包（上游 Release 常同时挂 arm64 与 x64）
+    const asset = assets.find(function (a) {
+      const n = String(a && a.name || '');
+      if (/arm64|aarch64/i.test(n)) return false;
+      return entry.asset.test(n);
+    });
+    if (!asset) throw new Error('asset_missing');
+    out = { at: Date.now(), ttl: UPSTREAM_CACHE_SECONDS, release: j, asset: asset, error: '' };
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    console.log('[essentials] upstream ' + entry.repo + ' failed: ' + msg + ' -> fallback to repo release');
+    out = { at: Date.now(), ttl: UPSTREAM_FAIL_CACHE_SECONDS, release: null, asset: null, error: msg };
+  }
+  upCache.set(entry.repo, out);
+  return out;
+}
+
+function cleanVersion(tag) {
+  return String(tag || '').trim().replace(/^[vV]/, '').replace(/\.windows\./i, '.');
+}
+
+function upstreamItem(base, entry, upRel, asset) {
+  return Object.assign({}, base, {
+    source: 'upstream',
+    fallback: false,
+    upstream: entry.repo,
+    upstream_tag: upRel.tag_name,
+    upstream_url: upRel.html_url || ('https://github.com/' + entry.repo + '/releases/tag/' + encodeURIComponent(upRel.tag_name)),
+    version: cleanVersion(upRel.tag_name),
+    assets: [{
+      name: asset.name,
+      size: asset.size,
+      browser_download_url: asset.browser_download_url,
+      digest: asset.digest || ''
+    }],
+    fallback_reason: ''
+  });
+}
+
+// 合并仓库 Release 与上游结果：
+// source=upstream 原主直连；repo 仓库 Release；fallback 上游不可用时回落到仓库里的旧包（标备用包）
+function mergeItems(repoReleases, upstreamByRepo) {
+  const out = [];
+  const used = {};
+  for (const rel of repoReleases) {
+    const tag = String(rel && rel.tag_name || '');
+    const entry = UPSTREAM.find(function (x) { return tag.toLowerCase().startsWith(x.key); });
+    if (!entry) {
+      out.push(Object.assign({}, rel, { source: 'repo', fallback: false }));
+      continue;
+    }
+    used[entry.repo] = true;
+    const up = upstreamByRepo[entry.repo];
+    const base = Object.assign({}, rel, { upstream: entry.repo });
+    if (up && up.release && up.asset) {
+      out.push(upstreamItem(base, entry, up.release, up.asset));
+    } else {
+      out.push(Object.assign(base, {
+        source: 'fallback',
+        fallback: true,
+        upstream_tag: '',
+        upstream_url: '',
+        fallback_reason: (up && up.error) || 'upstream_unavailable'
+      }));
+    }
+  }
+  // 仓库里没有对应 Release 的上游软件也照常列出
+  for (const entry of UPSTREAM) {
+    if (used[entry.repo]) continue;
+    const up = upstreamByRepo[entry.repo];
+    if (!up || !up.release || !up.asset) continue;
+    const upRel = up.release;
+    const ver = cleanVersion(upRel.tag_name);
+    out.push(upstreamItem({
+      tag_name: entry.key + ver,
+      name: upRel.name || entry.key + ver,
+      body: upRel.body || ''
+    }, entry, upRel, up.asset));
+  }
+  return out;
+}
+
 // ---- Star 校验 ----
 const starCache = new Map(); // loginLower -> { at, found, starred, rateLimited, reset, error }
 function starCacheGet(key) {
@@ -151,7 +261,11 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/releases' && req.method === 'GET') {
       try {
         const list = await fetchReleases();
-        send(res, 200, { ok: true, releases: list });
+        const upstreamByRepo = {};
+        await Promise.all(UPSTREAM.map(async function (entry) {
+          upstreamByRepo[entry.repo] = await fetchUpstream(entry);
+        }));
+        send(res, 200, { ok: true, releases: mergeItems(list, upstreamByRepo) });
       } catch (e) {
         send(res, 502, { ok: false, error: 'github_error', message: '获取软件清单失败，请稍后重试' });
       }
