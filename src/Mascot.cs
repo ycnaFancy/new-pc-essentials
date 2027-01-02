@@ -13,7 +13,6 @@ namespace DshLauncher
     internal static class Mascot
     {
         public const int Cell = 112;
-        public static readonly string[] ClawdIdle = new string[] { "idle", "idle-wave", "idle-look" };
         public static readonly string[] DeepyIdle = new string[] { "idle" };
 
         static readonly Dictionary<string, Bitmap[]> cache = new Dictionary<string, Bitmap[]>(StringComparer.Ordinal);
@@ -21,7 +20,7 @@ namespace DshLauncher
 
         public static string[] IdleOf(string skin)
         {
-            return skin == "clawd" ? ClawdIdle : DeepyIdle;
+            return DeepyIdle;
         }
 
         static Assembly Asm { get { return typeof(Mascot).Assembly; } }
@@ -125,20 +124,6 @@ namespace DshLauncher
         // 用并集会让 48 像素高的 idle 被 108 像素高的 thinking 拖小到只剩六成，所以必须逐个状态来。
         static readonly Dictionary<string, Rectangle> Boxes = new Dictionary<string, Rectangle>(StringComparer.Ordinal)
         {
-            { "clawd.compacting", new Rectangle(11, 62, 90, 48) },
-            { "clawd.conducting", new Rectangle(12, 38, 87, 72) },
-            { "clawd.error", new Rectangle(20, 35, 72, 75) },
-            { "clawd.happy", new Rectangle(5, 29, 102, 81) },
-            { "clawd.idle-laptop", new Rectangle(5, 41, 102, 69) },
-            { "clawd.idle-look", new Rectangle(20, 62, 72, 48) },
-            { "clawd.idle-wave", new Rectangle(20, 47, 72, 63) },
-            { "clawd.idle", new Rectangle(20, 62, 72, 48) },
-            { "clawd.music", new Rectangle(12, 29, 87, 81) },
-            { "clawd.notification", new Rectangle(20, 26, 72, 84) },
-            { "clawd.sleeping", new Rectangle(9, 5, 93, 105) },
-            { "clawd.thinking", new Rectangle(12, 2, 87, 108) },
-            { "clawd.tickle", new Rectangle(20, 56, 72, 54) },
-            { "clawd.waking", new Rectangle(20, 29, 72, 81) },
             { "deepy.building", new Rectangle(7, 10, 98, 100) },
             { "deepy.compacting", new Rectangle(14, 39, 84, 71) },
             { "deepy.conducting", new Rectangle(5, 10, 102, 100) },
@@ -387,8 +372,8 @@ namespace DshLauncher
 
         public void Apply(string s, bool notify)
         {
-            skin = s == "clawd" ? "clawd" : "deepy";
-            frameMs = skin == "clawd" ? 80 : 50;
+            skin = "deepy";
+            frameMs = 50;
             BuildRotate();
             oneShot = false;
             idx = 0;

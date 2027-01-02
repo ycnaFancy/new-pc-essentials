@@ -6,7 +6,7 @@ using System.Text;
 namespace DshLauncher
 {
     // launcher.ini：极简 key=value，值里不带 # ; 注释（写入时整行替换，注释会丢）
-    // 当前只有两个键：mascot（clawd / deepy）、cardsize 之类不留；挂件已移除
+    // 吉祥物固定为 Deepy，皮肤键不再使用
     internal static class Ini
     {
         public static string File;

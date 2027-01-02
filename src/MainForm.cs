@@ -58,7 +58,7 @@ namespace DshLauncher
         Panel pageAbout;
         PoseBox aboutPose;
         Label lblUpdateMsg;
-        Button btnCheckUpdate, btnSwitchSkin, btnOpenRepo2, btnOpenDataDir;
+        Button btnCheckUpdate, btnOpenRepo2, btnOpenDataDir;
 
         public MainForm()
         {
@@ -67,8 +67,7 @@ namespace DshLauncher
             Ini.File = Path.Combine(dir, "essentials.ini");
             Net.Init();
 
-            string skin = Ini.Get("skin", "deepy");
-            if (skin != "clawd") skin = "deepy";
+            string skin = "deepy";
 
             Text = Cfg.AppName + " " + Cfg.Ver;
             AutoScaleMode = AutoScaleMode.None;
@@ -944,33 +943,14 @@ namespace DshLauncher
             Panel line2 = new Panel(); line2.BackColor = Ui.Hair; line2.Location = new Point(Cfg.Px(24), Cfg.Px(290)); line2.Size = new Size(card.Width - Cfg.Px(48), 1); line2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             card.Controls.Add(line2);
 
-            Label sTitle = new Label(); sTitle.AutoSize = true; sTitle.Text = "吉祥物皮肤"; sTitle.Font = Fonts.Card; sTitle.ForeColor = Ui.Ink; sTitle.BackColor = Ui.Page;
-            sTitle.Location = new Point(Cfg.Px(24), Cfg.Px(310)); card.Controls.Add(sTitle);
-
-            btnSwitchSkin = new Button();
-            btnSwitchSkin.Text = "当前：Deepy（点击切换）";
-            StyleGhost(btnSwitchSkin);
-            btnSwitchSkin.Size = new Size(Cfg.Px(230), Cfg.Px(34));
-            btnSwitchSkin.Location = new Point(Cfg.Px(24), Cfg.Px(344));
-            btnSwitchSkin.Click += delegate
-            {
-                string cur = Ini.Get("skin", "deepy");
-                string next = cur == "clawd" ? "deepy" : "clawd";
-                Ini.Set("skin", next);
-                btnSwitchSkin.Text = "当前：" + (next == "clawd" ? "Clawd" : "Deepy") + "（点击切换）";
-                aboutPose.Skin = next; aboutPose.State = "happy"; aboutPose.Reload();
-                logo.Skin = next; logo.State = "happy"; logo.Reload();
-            };
-            card.Controls.Add(btnSwitchSkin);
-
             Label dTitle = new Label(); dTitle.AutoSize = true; dTitle.Text = "仓库与数据"; dTitle.Font = Fonts.Card; dTitle.ForeColor = Ui.Ink; dTitle.BackColor = Ui.Page;
-            dTitle.Location = new Point(Cfg.Px(24), Cfg.Px(410)); card.Controls.Add(dTitle);
+            dTitle.Location = new Point(Cfg.Px(24), Cfg.Px(310)); card.Controls.Add(dTitle);
 
             btnOpenRepo2 = new Button();
             btnOpenRepo2.Text = "打开 GitHub 仓库 ↗";
             StyleGhost(btnOpenRepo2);
             btnOpenRepo2.Size = new Size(Cfg.Px(170), Cfg.Px(34));
-            btnOpenRepo2.Location = new Point(Cfg.Px(24), Cfg.Px(444));
+            btnOpenRepo2.Location = new Point(Cfg.Px(24), Cfg.Px(344));
             btnOpenRepo2.Click += delegate { OpenUrl("https://github.com/" + Cfg.Repo); };
             card.Controls.Add(btnOpenRepo2);
 
@@ -978,7 +958,7 @@ namespace DshLauncher
             btnOpenDataDir.Text = "打开程序所在目录";
             StyleGhost(btnOpenDataDir);
             btnOpenDataDir.Size = new Size(Cfg.Px(160), Cfg.Px(34));
-            btnOpenDataDir.Location = new Point(Cfg.Px(204), Cfg.Px(444));
+            btnOpenDataDir.Location = new Point(Cfg.Px(204), Cfg.Px(344));
             btnOpenDataDir.Click += delegate { try { Process.Start("explorer.exe", "\"" + Cfg.ExeDir + "\""); } catch { } };
             card.Controls.Add(btnOpenDataDir);
         }

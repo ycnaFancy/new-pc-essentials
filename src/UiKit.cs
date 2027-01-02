@@ -15,7 +15,7 @@ namespace DshLauncher
 
         public static string Skin()
         {
-            return string.Equals(Ini.Get("mascot", "deepy"), "clawd", StringComparison.OrdinalIgnoreCase) ? "clawd" : "deepy";
+            return "deepy";
         }
 
         // 标题栏 / 任务栏图标：优先用当前皮肤对应的 ico（与主窗一致），取不到再退回 exe 关联图标。
