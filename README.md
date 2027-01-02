@@ -9,7 +9,7 @@
 
 不想手动一个个挑？下载 **新机开荒助手** 独立客户端，勾选要的软件，一键下载到你自己选的目录，下载完成自动做 SHA-256 校验（断点续传，内置镜像加速）。
 
-- **程序下载**：[新机开荒助手 1.2.0（xinji-assistant.exe）](https://github.com/ycnaFancy/new-pc-essentials/releases/download/essentials-app/xinji-assistant.exe)（约 3.3 MB，免安装单文件，双击即用）
+- **程序下载**：[新机开荒助手 1.3.0（xinji-assistant.exe）](https://github.com/ycnaFancy/new-pc-essentials/releases/download/essentials-app/xinji-assistant.exe)（约 3.3 MB，免安装单文件，双击即用）
 - **发布页**：[essentials-app Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/essentials-app)
 - 程序只负责把安装包下载到指定目录，**不会替你运行安装器**；安装环节可在客户端里的「装机提示词」页获取一份交给 AI 助手的完整安装指令（该提示词点亮本仓库 Star 后在客户端内解锁）。
 - 客户端会在仓库发布新版本时提示更新（读取同一个 Release 里的 `latest.json`）。
@@ -43,7 +43,7 @@
 | 10 | 右键菜单管理器 | 2.1.0 | Windows 右键菜单清理与管理（轻量便携） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/ctx-menu-manager-2.1.0) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/ctx-menu-manager-2.1.0/ctx-menu-manager_2.1.0_x64-portable.zip) |
 | 11 | Revo Uninstaller Free | 2.7.5 | 软件卸载与残留清理（官方免费版） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/revo-uninstaller-2.7.5) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/revo-uninstaller-2.7.5/revosetup.exe) |
 | 12 | Arke | 0.15.2 | 极速文件资源管理器（替代系统自带资源管理器，开源） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/arke-0.15.2) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/arke-0.15.2/arke-0.15.2-setup.exe) |
-| 13 | frame-rust 动态壁纸引擎 | 3.9.0 | 轻量动态壁纸引擎（支持 Wallpaper Engine 壁纸） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/frame-rust-3.9.0) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/frame-rust-3.9.0/frame-rust-v3.9.0-win64-setup.msi) |
+| 13 | frame-rust 动态壁纸引擎 | 3.9.1 | 轻量动态壁纸引擎（支持 Wallpaper Engine 壁纸） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/frame-rust-3.9.1) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/frame-rust-3.9.1/frame-rust-v3.9.1-win64-setup.msi) |
 | 14 | Steam 游戏平台 | 官方最新客户端（SteamSetup 安装器） | 游戏平台客户端（Valve 官方安装器） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/steam) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/steam/SteamSetup.exe) |
 | 15 | Git for Windows | 2.56.1.2 | 版本控制命令行（Git 官方 Windows 版） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/git-for-windows-2.56.1.2) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/git-for-windows-2.56.1.2/Git-2.56.1.2-64-bit.exe) |
 | 16 | 小狼毫输入法（Rime） | 0.18.0 | 开源中文输入法（Rime 小狼毫） | [进入 Release](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/rime-weasel-0.18.0) · [直下附件](https://github.com/ycnaFancy/new-pc-essentials/releases/download/rime-weasel-0.18.0/weasel-0.18.0.0-installer.exe) |
@@ -213,12 +213,12 @@ Google Chrome 官方 64 位离线完整安装包（dl.google.com 官方源），
 
 基于 Rust 编写的轻量级 Windows 10/11 动态壁纸引擎，支持 Wallpaper Engine 场景壁纸、Live2D、视频、网页等多种壁纸类型，低内存与低显卡占用。
 
-- 当前版本：**3.9.0**
-- 文件大小：**45.17 MB**
-- 包内文件：`frame-rust-v3.9.0-win64-setup.msi`
-- SHA-256：`50B966FEFE9BB378F566FC05A568DCA608C51171EEC8E9C2D54592AEC2B031EC`
-- 下载页面：[frame-rust-3.9.0](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/frame-rust-3.9.0)
-- 附件直链：[点击直接下载](https://github.com/ycnaFancy/new-pc-essentials/releases/download/frame-rust-3.9.0/frame-rust-v3.9.0-win64-setup.msi)
+- 当前版本：**3.9.1**
+- 文件大小：**45.28 MB**
+- 包内文件：`frame-rust-v3.9.1-win64-setup.msi`
+- SHA-256：`743AADAEDC19F8E09FBBE9FD184B0D936958921DECEB4B1E61F3D6123609C0F7`
+- 下载页面：[frame-rust-3.9.1](https://github.com/ycnaFancy/new-pc-essentials/releases/tag/frame-rust-3.9.1)
+- 附件直链：[点击直接下载](https://github.com/ycnaFancy/new-pc-essentials/releases/download/frame-rust-3.9.1/frame-rust-v3.9.1-win64-setup.msi)
 
 ---
 
