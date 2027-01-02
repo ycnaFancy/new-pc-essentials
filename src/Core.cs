@@ -212,6 +212,11 @@ namespace DshLauncher
         public string Sha256;
         public string Digest;
         public string Category;
+        // 版本来源：upstream=原主仓库直连；repo=本仓库 Release；fallback=上游不可用时的备用包
+        public string Source;
+        public bool Fallback;
+        public string Upstream;
+        public string FallbackReason;
 
         // 分类顺序（界面按此顺序出分类标签）
         public static readonly string[] CategoryOrder = new string[]
@@ -242,9 +247,14 @@ namespace DshLauncher
             AppItem it = new AppItem();
             it.Tag = tag;
             it.Name = NiceName(tag, Net.Str(rel, "name"));
-            it.Version = VersionOf(tag);
+            string v = Net.Str(rel, "version");
+            it.Version = v.Length > 0 ? v : VersionOf(tag);
             it.Desc = FirstParagraph(Net.Str(rel, "body"));
             it.Category = CategoryOf(tag);
+            it.Source = Net.Str(rel, "source");
+            it.Fallback = Net.Bool(rel, "fallback");
+            it.Upstream = Net.Str(rel, "upstream");
+            it.FallbackReason = Net.Str(rel, "fallback_reason");
             object[] assets = rel.ContainsKey("assets") ? rel["assets"] as object[] : null;
             if (assets != null)
             {
